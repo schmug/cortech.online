@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { fetchOriginalRepos } from '../lib/github.ts';
+import { loadOriginalRepos } from '../lib/projectsPayload.ts';
 import { apps } from '../apps/registry.ts';
 
-const repos = await fetchOriginalRepos('schmug');
+const repos = await loadOriginalRepos('schmug');
 const flagshipRepoNames = new Set(
   apps.filter((a) => a.githubRepo).map((a) => a.githubRepo!.split('/')[1]),
 );

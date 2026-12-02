@@ -85,3 +85,21 @@ export async function loadProjectsPayload(
     }
   }
 }
+
+const memo = new Map<string, Promise<ProjectsJson>>();
+
+// /api/projects.json, /projects and /rss.xml all prerender in one build; share
+// one GitHub call (and one fallback) between them so they can't disagree and
+// so a single bad token can't fail the build from a page we forgot to guard.
+export function loadProjectsPayloadOnce(username: string): Promise<ProjectsJson> {
+  let p = memo.get(username);
+  if (!p) {
+    p = loadProjectsPayload(username);
+    memo.set(username, p);
+  }
+  return p;
+}
+
+export async function loadOriginalRepos(username: string): Promise<ProjectsJson['repos']> {
+  return (await loadProjectsPayloadOnce(username)).repos;
+}

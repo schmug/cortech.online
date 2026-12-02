@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-import { loadProjectsPayload } from '../../lib/projectsPayload';
+import { loadProjectsPayloadOnce } from '../../lib/projectsPayload';
 
 export const GET: APIRoute = async () => {
-  const payload = await loadProjectsPayload('schmug');
+  const payload = await loadProjectsPayloadOnce('schmug');
   return new Response(JSON.stringify(payload), {
     headers: {
       'content-type': 'application/json; charset=utf-8',
