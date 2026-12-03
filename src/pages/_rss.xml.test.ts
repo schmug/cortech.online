@@ -42,8 +42,8 @@ vi.mock('astro:content', () => ({
     filter ? postsRef.current.filter(filter) : postsRef.current,
 }));
 
-vi.mock('../lib/github', () => ({
-  fetchOriginalRepos: async () => reposRef.current,
+vi.mock('../lib/projectsPayload', () => ({
+  loadOriginalRepos: async () => reposRef.current,
 }));
 
 vi.mock('../lib/episodes', async (importOriginal) => ({

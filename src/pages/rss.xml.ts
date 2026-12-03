@@ -1,11 +1,11 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
-import { fetchOriginalRepos } from '../lib/github';
+import { loadOriginalRepos } from '../lib/projectsPayload';
 
 export async function GET(context: APIContext) {
   const [repos, posts] = await Promise.all([
-    fetchOriginalRepos('schmug'),
+    loadOriginalRepos('schmug'),
     getCollection('blog', ({ data }) => !data.draft),
   ]);
 
